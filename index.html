@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 60px 40px;
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 50px;
+      font-size: 1.1em;
+    }
+    .projects {
+      display: grid;
+      gap: 20px;
+    }
+    .project-card {
+      display: block;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+    .project-card h2 {
+      font-size: 1.5em;
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      font-size: 0.95em;
+      opacity: 0.95;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Workshop</h1>
+    <p class="subtitle">เลือกโปรเจกต์</p>
+    <div class="projects">
+      <a href="/new-product-feasibility/" class="project-card">
+        <h2>💰 ความคุ้มค่าสินค้า</h2>
+        <p>เครื่องคำนวณความคุ้มค่าสินค้าใหม่</p>
+      </a>
+      <a href="/Game/blockfall.html" class="project-card">
+        <h2>🎮 Blockfall</h2>
+        <p>เกมเรียงบล็อก 8-Bit</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
