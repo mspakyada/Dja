@@ -1,0 +1,750 @@
+<title>New Product Feasibility</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #F2F4F0;
+    --bg-card: #FFFFFF;
+    --bg-result: #FAFBF9;
+    --text: #1C1F1C;
+    --text-muted: #5A6158;
+    --text-label: #3D4A3E;
+    --olive: #2D3A2E;
+    --olive-light: #3E4E3F;
+    --amber: #D4920B;
+    --amber-hover: #B87D08;
+    --sage: #E8EDE5;
+    --sage-dark: #D5DDD1;
+    --green: #3A7D44;
+    --green-bg: #E6F4E8;
+    --red: #C4453C;
+    --red-bg: #FDEEEC;
+    --border: #D0D5CD;
+    --border-focus: #D4920B;
+    --shadow: 0 1px 3px rgba(45,58,46,0.08);
+    --shadow-lg: 0 4px 16px rgba(45,58,46,0.10);
+    --radius: 10px;
+    --font-body: 'Sarabun', sans-serif;
+    --font-heading: 'IBM Plex Sans Thai', sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #191E19;
+      --bg-card: #222822;
+      --bg-result: #1E241E;
+      --text: #E4E8E2;
+      --text-muted: #99A397;
+      --text-label: #B8C2B5;
+      --olive: #B8C2B5;
+      --olive-light: #8A9688;
+      --sage: #2A322A;
+      --sage-dark: #333D33;
+      --green: #5CB86A;
+      --green-bg: #1E2E1F;
+      --red: #E8655C;
+      --red-bg: #2E1F1D;
+      --border: #3A433A;
+      --border-focus: #E0A820;
+      --shadow: 0 1px 3px rgba(0,0,0,0.25);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.30);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #191E19;
+    --bg-card: #222822;
+    --bg-result: #1E241E;
+    --text: #E4E8E2;
+    --text-muted: #99A397;
+    --text-label: #B8C2B5;
+    --olive: #B8C2B5;
+    --olive-light: #8A9688;
+    --sage: #2A322A;
+    --sage-dark: #333D33;
+    --green: #5CB86A;
+    --green-bg: #1E2E1F;
+    --red: #E8655C;
+    --red-bg: #2E1F1D;
+    --border: #3A433A;
+    --border-focus: #E0A820;
+    --shadow: 0 1px 3px rgba(0,0,0,0.25);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.30);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+
+  .header { margin-bottom: 32px; }
+  .header h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--olive);
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .header p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 16px; }
+  .card-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--olive);
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--sage);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 500px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-label);
+    font-family: var(--font-heading);
+  }
+  .form-group .hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: -2px;
+  }
+  .form-group input, .form-group select {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 2px rgba(212,146,11,0.15);
+  }
+  .form-group input::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-wrap input { flex: 1; padding-right: 36px; }
+  .input-wrap .suffix {
+    position: absolute;
+    right: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .btn-calc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 28px;
+    border: none;
+    border-radius: 8px;
+    background: var(--amber);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 8px;
+  }
+  .btn-calc:hover { background: var(--amber-hover); }
+  .btn-calc:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  .btn-reset {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 8px;
+    margin-left: 8px;
+  }
+  .btn-reset:hover { background: var(--sage); }
+
+  .result-panel {
+    background: var(--bg-result);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 24px;
+  }
+  .result-panel .card-title { border-bottom-color: var(--amber); }
+  .result-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 32px 0;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sage);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+  }
+  .result-value {
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  .verdict {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+  .verdict.pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+  .verdict.fail { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+
+  .cost-bar {
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 28px;
+    margin: 12px 0 8px;
+    font-size: 0;
+  }
+  .cost-bar div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: #fff;
+    transition: width 0.3s;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .bar-rm { background: #5E8C61; }
+  .bar-pkg { background: #7DAA80; }
+  .bar-labor { background: #D4920B; }
+  .bar-logistics { background: #B87D08; }
+  .bar-marketing { background: #8B6914; }
+
+  .cost-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .cost-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  .cost-legend span::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-rm::before { background: #5E8C61; }
+  .legend-pkg::before { background: #7DAA80; }
+  .legend-labor::before { background: #D4920B; }
+  .legend-logistics::before { background: #B87D08; }
+  .legend-marketing::before { background: #8B6914; }
+
+  .channel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+  }
+  .channel-table th, .channel-table td {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--sage);
+  }
+  .channel-table th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-label);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .channel-table td { color: var(--text); }
+  .channel-table .pass-cell { color: var(--green); font-weight: 600; }
+  .channel-table .fail-cell { color: var(--red); font-weight: 600; }
+
+  .actions-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  [hidden] { display: none !important; }
+</style>
+
+<div class="header">
+  <h1>เครื่องคำนวณความคุ้มค่าสินค้าใหม่</h1>
+  <p>New Product Feasibility Calculator — กรอกต้นทุน ตั้งราคา ดู margin ทุกช่องทาง</p>
+</div>
+
+<div class="layout">
+  <div class="input-col">
+
+    <div class="card">
+      <div class="card-title">ข้อมูลสินค้า</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="productName">ชื่อสินค้า</label>
+          <input type="text" id="productName" placeholder="เช่น ซอสพริกสูตรใหม่ 300ml">
+        </div>
+        <div class="form-group">
+          <label for="unitSize">ขนาดต่อหน่วย</label>
+          <input type="text" id="unitSize" placeholder="เช่น 300ml / 500g">
+        </div>
+        <div class="form-group">
+          <label for="category">หมวดหมู่</label>
+          <select id="category">
+            <option value="">— เลือก —</option>
+            <option>เครื่องปรุงรส</option>
+            <option>อาหารพร้อมทาน</option>
+            <option>ขนม/ของว่าง</option>
+            <option>เครื่องดื่ม</option>
+            <option>วัตถุดิบแปรรูป</option>
+            <option>อาหารแช่แข็ง</option>
+            <option>อื่นๆ</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ต้นทุนต่อหน่วย</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="costRM">วัตถุดิบ (RM)</label>
+          <div class="input-wrap">
+            <input type="number" id="costRM" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="costPkg">บรรจุภัณฑ์</label>
+          <div class="input-wrap">
+            <input type="number" id="costPkg" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="costLabor">ค่าแรง + โรงงาน</label>
+          <div class="input-wrap">
+            <input type="number" id="costLabor" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+          <span class="hint">รวม overhead เช่น ค่าไฟ ค่าเครื่องจักร</span>
+        </div>
+        <div class="form-group">
+          <label for="costLogistics">ขนส่ง + คลัง</label>
+          <div class="input-wrap">
+            <input type="number" id="costLogistics" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="costMarketing">การตลาด + ส่วนลดเซลล์</label>
+          <div class="input-wrap">
+            <input type="number" id="costMarketing" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+          <span class="hint">ค่าโปรโมชัน, คอมเซลล์, listing fee เฉลี่ยต่อหน่วย</span>
+        </div>
+        <div class="form-group">
+          <label for="yieldLoss">Yield Loss / สูญเสีย</label>
+          <div class="input-wrap">
+            <input type="number" id="yieldLoss" placeholder="0" min="0" max="50" step="0.5" value="0">
+            <span class="suffix">%</span>
+          </div>
+          <span class="hint">วัตถุดิบที่เสียจากการผลิต</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ราคาขาย + เกณฑ์</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="priceMT">ราคาขายส่ง / MT</label>
+          <div class="input-wrap">
+            <input type="number" id="priceMT" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+          <span class="hint">ราคาหน้าโรงงาน (ex-factory)</span>
+        </div>
+        <div class="form-group">
+          <label for="priceFS">ราคา Food Service / B2B</label>
+          <div class="input-wrap">
+            <input type="number" id="priceFS" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="priceOnline">ราคาขายตรง / Online</label>
+          <div class="input-wrap">
+            <input type="number" id="priceOnline" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="priceCompetitor">ราคาคู่แข่ง (อ้างอิง)</label>
+          <div class="input-wrap">
+            <input type="number" id="priceCompetitor" placeholder="0.00" min="0" step="0.01">
+            <span class="suffix">฿</span>
+          </div>
+          <span class="hint">ราคาขายปลีกของคู่แข่งหลัก</span>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-top: 14px;">
+        <div class="form-group">
+          <label for="minGM">Gross Margin ขั้นต่ำ</label>
+          <div class="input-wrap">
+            <input type="number" id="minGM" placeholder="30" min="0" max="90" step="1" value="30">
+            <span class="suffix">%</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fixedCost">ค่าลงทุนเริ่มต้น (ถ้ามี)</label>
+          <div class="input-wrap">
+            <input type="number" id="fixedCost" placeholder="0" min="0" step="1000">
+            <span class="suffix">฿</span>
+          </div>
+          <span class="hint">ค่าแม่พิมพ์ สูตร R&amp;D ฉลาก ขึ้นทะเบียน</span>
+        </div>
+        <div class="form-group">
+          <label for="targetVolume">ยอดขายเป้า/เดือน</label>
+          <div class="input-wrap">
+            <input type="number" id="targetVolume" placeholder="0" min="0" step="100">
+            <span class="suffix">ชิ้น</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-calc" onclick="calculate()">คำนวณ Feasibility</button>
+        <button class="btn-reset" onclick="resetForm()">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="result-panel">
+      <div class="card-title">ผลการวิเคราะห์</div>
+
+      <div id="resultEmpty" class="result-empty">
+        กรอกข้อมูลแล้วกด "คำนวณ Feasibility"
+      </div>
+
+      <div id="resultContent" hidden>
+        <div id="productLabel" style="font-family:var(--font-heading);font-weight:600;font-size:1.05rem;margin-bottom:12px;"></div>
+
+        <div class="result-row">
+          <span class="result-label">ต้นทุนรวม/หน่วย</span>
+          <span class="result-value" id="rTotalCost">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">COGS (ก่อนการตลาด)</span>
+          <span class="result-value" id="rCOGS">—</span>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <div style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-heading);margin-bottom:4px;">สัดส่วนต้นทุน</div>
+          <div class="cost-bar" id="costBar"></div>
+          <div class="cost-legend">
+            <span class="legend-rm">วัตถุดิบ</span>
+            <span class="legend-pkg">บรรจุภัณฑ์</span>
+            <span class="legend-labor">แรง+โรงงาน</span>
+            <span class="legend-logistics">ขนส่ง</span>
+            <span class="legend-marketing">การตลาด</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <div style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-heading);margin-bottom:2px;">เปรียบเทียบช่องทาง</div>
+          <div style="overflow-x:auto;">
+            <table class="channel-table">
+              <thead>
+                <tr><th>ช่องทาง</th><th>ราคาขาย</th><th>กำไร/หน่วย</th><th>GM%</th><th>ผ่าน?</th></tr>
+              </thead>
+              <tbody id="channelBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="result-row" style="margin-top: 12px;">
+          <span class="result-label">Break-even (เฉลี่ย)</span>
+          <span class="result-value" id="rBreakeven">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Payback</span>
+          <span class="result-value" id="rPayback">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">กำไรรวม/เดือน (เป้า)</span>
+          <span class="result-value" id="rMonthlyProfit">—</span>
+        </div>
+
+        <div class="result-row" id="competitorRow" hidden>
+          <span class="result-label">เทียบราคาคู่แข่ง</span>
+          <span class="result-value" id="rCompetitor">—</span>
+        </div>
+
+        <div id="verdict" class="verdict" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function v(id) {
+  const el = document.getElementById(id);
+  return parseFloat(el.value) || 0;
+}
+
+function fmt(n) {
+  return n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function calculate() {
+  const costRM = v('costRM');
+  const costPkg = v('costPkg');
+  const costLabor = v('costLabor');
+  const costLogistics = v('costLogistics');
+  const costMarketing = v('costMarketing');
+  const yieldLoss = v('yieldLoss') / 100;
+
+  const adjustedRM = costRM * (1 + yieldLoss);
+
+  const cogs = adjustedRM + costPkg + costLabor + costLogistics;
+  const totalCost = cogs + costMarketing;
+
+  const priceMT = v('priceMT');
+  const priceFS = v('priceFS');
+  const priceOnline = v('priceOnline');
+  const priceCompetitor = v('priceCompetitor');
+  const minGM = v('minGM');
+  const fixedCost = v('fixedCost');
+  const targetVolume = v('targetVolume');
+
+  const productName = document.getElementById('productName').value || 'สินค้าใหม่';
+
+  document.getElementById('resultEmpty').hidden = true;
+  document.getElementById('resultContent').hidden = false;
+
+  document.getElementById('productLabel').textContent = productName;
+  document.getElementById('rTotalCost').textContent = fmt(totalCost) + ' ฿';
+  document.getElementById('rCOGS').textContent = fmt(cogs) + ' ฿';
+
+  const parts = [
+    { val: adjustedRM, cls: 'bar-rm', label: 'RM' },
+    { val: costPkg, cls: 'bar-pkg', label: 'PKG' },
+    { val: costLabor, cls: 'bar-labor', label: 'แรง' },
+    { val: costLogistics, cls: 'bar-logistics', label: 'ขนส่ง' },
+    { val: costMarketing, cls: 'bar-marketing', label: 'MKT' },
+  ];
+  const barEl = document.getElementById('costBar');
+  barEl.innerHTML = '';
+  if (totalCost > 0) {
+    parts.forEach(p => {
+      const pct = (p.val / totalCost) * 100;
+      if (pct > 0) {
+        const d = document.createElement('div');
+        d.className = p.cls;
+        d.style.width = pct + '%';
+        d.textContent = pct >= 8 ? (Math.round(pct) + '%') : '';
+        d.title = p.label + ': ' + fmt(p.val) + ' ฿ (' + pct.toFixed(1) + '%)';
+        barEl.appendChild(d);
+      }
+    });
+  }
+
+  const channels = [
+    { name: 'ขายส่ง / MT', price: priceMT },
+    { name: 'Food Service', price: priceFS },
+    { name: 'ขายตรง / Online', price: priceOnline },
+  ];
+
+  const channelBody = document.getElementById('channelBody');
+  channelBody.innerHTML = '';
+  let passCount = 0;
+  let activeChannels = 0;
+  let avgPrice = 0;
+
+  channels.forEach(ch => {
+    if (ch.price <= 0) return;
+    activeChannels++;
+    const profit = ch.price - totalCost;
+    const gm = (profit / ch.price) * 100;
+    const pass = gm >= minGM;
+    if (pass) passCount++;
+    avgPrice += ch.price;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + ch.name + '</td>' +
+      '<td>' + fmt(ch.price) + ' ฿</td>' +
+      '<td>' + fmt(profit) + ' ฿</td>' +
+      '<td>' + gm.toFixed(1) + '%</td>' +
+      '<td class="' + (pass ? 'pass-cell' : 'fail-cell') + '">' + (pass ? 'ผ่าน' : 'ไม่ผ่าน') + '</td>';
+    channelBody.appendChild(tr);
+  });
+
+  if (activeChannels > 0) {
+    avgPrice = avgPrice / activeChannels;
+  }
+
+  const avgProfit = avgPrice > 0 ? avgPrice - totalCost : 0;
+  if (fixedCost > 0 && avgProfit > 0) {
+    const be = Math.ceil(fixedCost / avgProfit);
+    document.getElementById('rBreakeven').textContent = be.toLocaleString('th-TH') + ' ชิ้น';
+    if (targetVolume > 0) {
+      const months = fixedCost / (avgProfit * targetVolume);
+      document.getElementById('rPayback').textContent = months < 1 ? '< 1 เดือน' : months.toFixed(1) + ' เดือน';
+    } else {
+      document.getElementById('rPayback').textContent = 'ระบุยอดเป้า';
+    }
+  } else {
+    document.getElementById('rBreakeven').textContent = fixedCost > 0 ? 'ต้นทุน > ราคาขาย' : 'ไม่มีค่าลงทุน';
+    document.getElementById('rPayback').textContent = fixedCost > 0 ? '—' : 'ไม่มีค่าลงทุน';
+  }
+
+  if (targetVolume > 0 && avgProfit > 0) {
+    const mp = avgProfit * targetVolume;
+    document.getElementById('rMonthlyProfit').textContent = fmt(mp) + ' ฿';
+  } else {
+    document.getElementById('rMonthlyProfit').textContent = '—';
+  }
+
+  const compRow = document.getElementById('competitorRow');
+  if (priceCompetitor > 0 && avgPrice > 0) {
+    compRow.hidden = false;
+    const diff = ((avgPrice - priceCompetitor) / priceCompetitor) * 100;
+    const rComp = document.getElementById('rCompetitor');
+    if (diff > 0) {
+      rComp.textContent = 'แพงกว่า ' + Math.abs(diff).toFixed(1) + '%';
+      rComp.style.color = 'var(--red)';
+    } else if (diff < 0) {
+      rComp.textContent = 'ถูกกว่า ' + Math.abs(diff).toFixed(1) + '%';
+      rComp.style.color = 'var(--green)';
+    } else {
+      rComp.textContent = 'เท่ากัน';
+      rComp.style.color = 'var(--text)';
+    }
+  } else {
+    compRow.hidden = true;
+  }
+
+  const verdictEl = document.getElementById('verdict');
+  if (activeChannels === 0) {
+    verdictEl.hidden = true;
+    return;
+  }
+  verdictEl.hidden = false;
+  if (passCount === activeChannels) {
+    verdictEl.className = 'verdict pass';
+    verdictEl.textContent = '✓ ผ่านเกณฑ์ทุกช่องทาง — แนะนำเดินหน้า';
+  } else if (passCount > 0) {
+    verdictEl.className = 'verdict pass';
+    verdictEl.textContent = '△ ผ่านบางช่องทาง (' + passCount + '/' + activeChannels + ') — พิจารณาเลือกช่องทาง';
+  } else {
+    verdictEl.className = 'verdict fail';
+    verdictEl.textContent = '✕ ไม่ผ่านเกณฑ์ GM ' + minGM + '% ทุกช่องทาง — ต้องปรับต้นทุนหรือราคา';
+  }
+}
+
+function resetForm() {
+  const inputs = document.querySelectorAll('input[type="number"], input[type="text"]');
+  inputs.forEach(el => {
+    if (el.id === 'minGM') { el.value = '30'; }
+    else if (el.id === 'yieldLoss') { el.value = '0'; }
+    else { el.value = ''; }
+  });
+  document.getElementById('category').selectedIndex = 0;
+  document.getElementById('resultEmpty').hidden = false;
+  document.getElementById('resultContent').hidden = true;
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    e.preventDefault();
+    calculate();
+  }
+});
+</script>
